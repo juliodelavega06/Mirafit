@@ -1,17 +1,18 @@
 # MiraFit V9
 
-Application personnelle de suivi de musculation (salle et maison).
+Application de suivi de musculation (profils, programmes, calendrier, séances, chronomètre).
 
-## Installation / déploiement
+## Développement
 
-Le code source complet est fourni dans l'archive `MiraFit-V9-code-source-GitHub.zip` préparée dans ChatGPT. Pour ajouter les fichiers dans ce dépôt, **décompresser l'archive** puis importer tous ses fichiers et dossiers à la racine du dépôt via **Add file > Upload files** dans GitHub.
+- Installer Node.js 20 ou plus récent.
+- `npm install`
+- `npm run build` pour produire `dist/`.
+- `npx netlify dev` pour tester les fonctions Netlify et le stockage.
 
-Ensuite, pour le déploiement sur Netlify : utiliser la commande `npm run build` et le répertoire publié `dist` selon `netlify.toml`. Vérifier les réglages Netlify de stockage avant toute migration du site existant.
+## Déploiement Netlify
 
-## Protection des données
+Connecter ce dépôt à un site Netlify existant. Les paramètres de `netlify.toml` définissent la commande `npm run build`, le dossier de publication `dist` et les fonctions dans `netlify/functions`. Conserver le **même site Netlify** si des données sont déjà stockées dans Netlify Blobs. Exporter une sauvegarde JSON de chaque profil avant une mise à jour.
 
-Ne pas ajouter les exports JSON de profils, historiques de séances, jetons API, variables d'environnement ou secrets dans ce dépôt, même privé.
+## Confidentialité — important
 
-## Version
-
-V9 : pas de charge de 1 kg, minuteur de repos fixe sous la durée active, choix 1/2/3/4 minutes et commandes de pause/reprise.
+Ne pas publier de sauvegardes contenant des profils ou des historiques personnels dans ce dépôt. **L’API actuelle n’a pas d’authentification** : le caractère privé du dépôt GitHub ne rend pas les données du site Netlify privées. Ne pas partager largement l’URL du site avant l’ajout d’un contrôle d’accès côté serveur.

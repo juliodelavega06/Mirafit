@@ -1,0 +1,17 @@
+MIRAFIT V9 — MISE À JOUR NETLIFY
+
+1. Avant déploiement, exportez une sauvegarde JSON de vos profils depuis la version en ligne.
+2. Déployez sur le site MiraFit EXISTANT pour conserver les données partagées.
+3. Le projet comprend les sources, netlify.toml et netlify/functions/api.mjs.
+4. Netlify doit exécuter la commande de construction `npm run build`, publication dans `dist`, fonctions `netlify/functions`. Le simple téléversement du dossier dist ne déploie pas de fonctions.
+5. Vérifiez le profil et l'historique avant de commencer une nouvelle séance.
+
+MODIFICATIONS V9
+- Les boutons +/- des cartes de série modifient les charges de 1 kg; saisie manuelle décimale toujours possible.
+- Compteur de repos sous la durée active, à droite, dans un bandeau fixe.
+- Encadré distinct de contrôle du repos (1, 2, 3 ou 4 minutes).
+- Démarrer, Pause, Reprendre et Réinitialiser le repos.
+- Activation facultative et démarrage automatique facultatif après une série cochée.
+- Compte à rebours basé sur l'heure réelle pour résister au verrouillage de l'écran.
+
+L'accès et le stockage des profils continuent d'utiliser l'architecture de la V8. Aucune authentification nouvelle n'a été ajoutée.

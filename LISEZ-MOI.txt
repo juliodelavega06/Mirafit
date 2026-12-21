@@ -1,0 +1,71 @@
+MIRAFIT V8 — MISE À JOUR DES ICÔNES DE NAVIGATION
+
+Changements V8 (uniquement visuels) :
+- Aujourd’hui : maison
+- Calendrier : calendrier avec coche
+- Programmes : liste sur presse-papiers
+- Exercices : haltère
+- Progrès : courbe d’évolution
+
+Les noms, les actions des menus et la structure des données sont inchangés.
+Par précaution, exporter une sauvegarde JSON avant toute mise à jour.
+Déployer sur le SITE NETLIFY EXISTANT avec la configuration de build incluse.
+
+MIRAFIT V7 — DÉPLOIEMENT NETLIFY
+================================
+
+Nouveautés V7
+- Bordures vertes de 4 px et fond plus visible pour les exercices et les séries terminés.
+- Calendrier mensuel compact : nombre réel de semaines (4, 5 ou 6), sans sixième ligne artificielle.
+- Noms courts Pecto, Dos, Épaules, Maison conservés sur les dates.
+- Jour sélectionné en orange, aujourd’hui encadré de bleu, légende des quatre états.
+- Détails du jour à droite sur ordinateur et directement sous le calendrier sur téléphone.
+
+Fonctionnalités conservées de V6
+- Poids de départ repris de la dernière série validée dans l'historique.
+- Lorsqu'une série est cochée, sa charge passe à la suivante si celle-ci n'a pas été modifiée manuellement.
+- Exercices repliables, séries masquables ; exercice suivant déplié à la fin du précédent.
+- Minuteur de repos 60/120/240 s dans l'exercice ouvert. Chronomètre global compact.
+- Suppression du bouton « Suivre cet exercice ».
+- Enregistrement local immédiat + synchronisation Netlify avec contrôle de version.
+- Terminer la séance en bas de page, annulation d'une séance en cours et suppression d'une séance terminée.
+- Prévention des doubles démarrages du même créneau de calendrier.
+
+AVANT DE DÉPLOYER
+1. Dans la version actuellement en ligne, exportez les données JSON de chaque profil important.
+2. Gardez cette sauvegarde en dehors de Netlify.
+3. Déployez sur le site MiraFit EXISTANT pour conserver le même stockage Netlify Blobs.
+4. Ne publiez pas l'aperçu Julio : il contient des données de test personnelles.
+
+DÉPLOIEMENT
+Le dossier MiraFit est un projet Netlify complet (netlify.toml, build.mjs,
+netlify/functions/api.mjs, dist/). Pour publier aussi la fonction de stockage,
+utilisez la construction du projet depuis un dépôt Git, ou Netlify CLI.
+  npm install
+  npm run build
+  npx netlify deploy --prod --build
+Il peut être nécessaire de lier le projet au site Netlify avant le déploiement :
+  npx netlify link
+Le simple glisser-déposer du dossier dist ne déploie pas la fonction Netlify.
+Les besoins et quotas de crédits dépendent de votre forfait Netlify.
+
+APRÈS DÉPLOIEMENT — TESTS CONSEILLÉS
+1. Retrouver les profils et les programmes existants.
+2. Démarrer une séance puis modifier le poids de la série 1 et cocher la série.
+3. Vérifier la charge proposée sur la série suivante.
+4. Actualiser la page : séries et charges doivent être toujours présentes.
+5. Terminer l'exercice : il doit se replier et ouvrir le suivant.
+6. Lancer un repos de 60 s : il doit décompter dans l'exercice.
+7. Ouvrir Progrès et supprimer une séance de test ; vérifier le calendrier.
+8. Refaire le test sur smartphone, puis sur ordinateur.
+
+SYNCHRONISATION
+L'application écrit immédiatement dans le stockage local du navigateur et
+synchronise ensuite sur Netlify. En cas de conflit entre deux appareils, elle
+ne doit pas écraser automatiquement une version plus récente du serveur.
+Une alerte demande alors d'exporter vos données locales pour éviter toute perte.
+Ce système fonctionne mieux avec un seul appareil actif par profil à la fois.
+
+LIMITATION DE SÉCURITÉ
+L'authentification/Super Admin n'est toujours pas intégrée : toute personne
+qui possède l'adresse du site peut potentiellement accéder aux profils.

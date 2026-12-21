@@ -1,0 +1,6 @@
+{
+  "name":"mirafit", "version":"9.0.0", "private":true, "type":"module",
+  "description":"MiraFit - application familiale de musculation",
+  "scripts":{"dev":"netlify dev", "build":"node build.mjs"},
+  "dependencies":{"@netlify/blobs":"^11.1.9"}
+}
